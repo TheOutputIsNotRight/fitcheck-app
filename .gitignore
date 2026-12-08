@@ -1,0 +1,19 @@
+# secrets
+.env
+.env.*
+!.env.example
+# python
+.venv/
+__pycache__/
+.pytest_cache/
+*.pyc
+# local data and models (models are copied in at deploy time)
+api/data/
+api/models/*.joblib
+# node
+node_modules/
+.next/
+out/
+.vercel/
+*.tsbuildinfo
+next-env.d.ts
