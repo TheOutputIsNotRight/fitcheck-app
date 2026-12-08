@@ -49,3 +49,4 @@ class PlanRequest(BaseModel):
 class MovesRequest(BaseModel):
     cv: CVInput
     n: int = Field(6, ge=1, le=15)
+    code: str | None = None     # compare with one chosen occupation instead of the nearest

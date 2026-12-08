@@ -176,6 +176,7 @@ def career_map():
         "families": [{"id": int(c), "name": cm.family_names.get(c, f"Family {c}"), "size": int(r.size),
                       "x": float(r.x), "y": float(r.y)} for c, r in fams.iterrows()],
         "occupations": [{"code": r.code, "title": r.title, "family_id": int(r.cluster),
+                         "kmeans_id": int(r.kmeans_cluster),
                          "prob": round(float(r.cluster_prob), 3), "x": round(float(r.x), 3),
                          "y": round(float(r.y), 3), "job_zone": None if pd.isna(r.job_zone) else int(r.job_zone)}
                         for r in occ.itertuples()],
@@ -189,6 +190,8 @@ def profile(cv_in: CVInput):
     r = S.fc.place(cv, _quiz(cv_in))
     cm = S.fc.career_map
     near = r["nearest_occupations"].head(8)
+    cv_only, _ = cm.profile_from_skills(cv.skills)
+    prefill = {f: int(np.clip(round(float(cv_only[cm.features.index(f)])), 1, 5)) for f in cm.quiz_items}
     return {
         "skills": _skill_list(cv.skills), "exp_years": cv.exp_years, "edu_level": cv.edu_level,
         "seniority": cv.seniority,
@@ -198,6 +201,7 @@ def profile(cv_in: CVInput):
         "nearest_occupations": [{"code": o.code, "title": o.title, "similarity": float(o.similarity),
                                  "family": cm.family_names.get(o.cluster), "x": float(o.x), "y": float(o.y)}
                                 for o in near.itertuples()],
+        "quiz_prefill": prefill,
         "top_ratings": [{"name": quiz.readable(f), "kind": quiz.kind(f), "level": round(float(v), 2)}
                         for f, v in r["profile"].sort_values(ascending=False).head(8).items()],
     }
@@ -258,6 +262,9 @@ def learning_plan(req: PlanRequest):
         top = S.fc.score(cv, all_jobs).head(20)["job_id"]
         jobs = [_jobs().profiles[j] for j in top]
     plan = S.fc.learning_plan(cv, jobs, top_n=req.top_n)
+    from fitcheck.fit_features import missing_skills
+    asked_by = {s: [j.title for j in jobs if s in missing_skills(cv.skills, j.skills)][:5] for s in plan["skill"]}
+    plan["asked_by"] = plan["skill"].map(asked_by)
     return {"jobs_considered": len(jobs), "skills": plan.to_dict(orient="records")}
 
 
@@ -269,8 +276,16 @@ def career_moves(req: MovesRequest):
     r = S.fc.place(cv, _quiz(req.cv))
     prof = r["profile"].to_numpy()
     occ_sk = cm.occupation_skills
+    if req.code:
+        occ = cm.occupations[cm.occupations["code"] == req.code]
+        if occ.empty:
+            raise HTTPException(404, "Unknown occupation code.")
+        near = cm.nearest_occupations(prof, n=len(cm.occupations))
+        chosen = near[near["code"] == req.code]
+    else:
+        chosen = r["nearest_occupations"].head(req.n)
     out = []
-    for o in r["nearest_occupations"].head(req.n).itertuples():
+    for o in chosen.itertuples():
         gaps = cm.skill_gaps(prof, o.code, n=5)
         needed = occ_sk[(occ_sk["code"] == o.code)]
         hot = needed.sort_values("hot", ascending=False)["skill"]

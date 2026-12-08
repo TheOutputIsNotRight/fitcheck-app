@@ -119,6 +119,13 @@ def test_explain_what_if_and_plan(client):
 def test_career_moves(client):
     r = client.post("/api/career-moves", json={"cv": cv(), "n": 3}).json()
     assert len(r["moves"]) == 3 and all(m["title"] for m in r["moves"])
+    one = client.post("/api/career-moves", json={"cv": cv(), "code": "15-2051.00"}).json()["moves"]
+    assert [m["code"] for m in one] == ["15-2051.00"]
+
+
+def test_profile_has_quiz_prefill(client):
+    r = client.post("/api/profile", json=cv()).json()
+    assert len(r["quiz_prefill"]) == 12 and all(1 <= v <= 5 for v in r["quiz_prefill"].values())
 
 
 def test_unknown_job_is_404(client):
