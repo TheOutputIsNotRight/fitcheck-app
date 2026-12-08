@@ -101,6 +101,11 @@ def test_filters(client):
     assert [j["title"] for j in r["results"]] == ["Junior Backend Developer"]
 
 
+def test_seniority_filter(client):
+    r = client.post("/api/matches", json={"cv": cv(), "filters": {"max_seniority": -1}}).json()
+    assert all(main.S.jobs.profiles[j["job_id"]].seniority <= 2 for j in r["results"])
+
+
 def test_explain_what_if_and_plan(client):
     job_id = "arbeitnow:backend-dev-1"
     e = client.post("/api/explain", json={"cv": cv(), "job_id": job_id}).json()

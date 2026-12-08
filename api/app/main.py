@@ -206,7 +206,10 @@ def profile(cv_in: CVInput):
 @app.post("/api/matches")
 def matches(req: MatchRequest):
     """Live posts ranked by P(Good Fit) (SVM + GMM features -> logistic regression)."""
-    jobs = _jobs().filter(**req.filters.model_dump())
+    filters = req.filters.model_dump()
+    if filters["max_seniority"] == -1:        # -1 = "my level": one step above the CV's level
+        filters["max_seniority"] = _cv(req.cv).seniority + 1
+    jobs = _jobs().filter(**filters)
     if not jobs:
         return {"count": 0, "results": [], "jobs_updated_at": _jobs().updated_at}
     scored = S.fc.score(_cv(req.cv), jobs).head(req.limit)

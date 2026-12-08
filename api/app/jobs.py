@@ -160,7 +160,7 @@ class JobIndex:
         return self.df.attrs.get("updated_at", "")
 
     def filter(self, query: str = "", family: str = "", remote: bool | None = None,
-               location: str = "") -> list:
+               location: str = "", max_seniority: int | None = None) -> list:
         d = self.df
         if query:
             q = query.lower()
@@ -171,6 +171,8 @@ class JobIndex:
             d = d[d["family"] == family]
         if remote is not None:
             d = d[d["remote"] == remote]
+        if max_seniority is not None:
+            d = d[d["seniority"] <= max_seniority]
         if location:
             d = d[d["location"].str.lower().str.contains(location.lower(), regex=False)]
         return [self.profiles[j] for j in d["job_id"]]

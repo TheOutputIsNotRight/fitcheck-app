@@ -18,6 +18,9 @@ class JobFilters(BaseModel):
     family: str = ""
     remote: bool | None = None
     location: str = ""
+    # Seniority scale 0 intern .. 4 lead. None = show all levels.
+    # -1 = "up to one level above mine" (worked out from the CV).
+    max_seniority: int | None = Field(None, ge=-1, le=4)
 
 
 class MatchRequest(BaseModel):
