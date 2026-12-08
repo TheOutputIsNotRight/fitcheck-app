@@ -120,6 +120,21 @@ class JobStore:
             config.DATA_DIR.mkdir(parents=True, exist_ok=True)
             (config.DATA_DIR / OBJECT).write_bytes(buf.getvalue())
 
+    # Model files: kept in the same private bucket so the git repos stay small.
+    def upload_file(self, local_path, remote_name: str) -> None:
+        self._ensure_bucket()
+        r = requests.post(f"{config.SUPABASE_URL}/storage/v1/object/{BUCKET}/{remote_name}",
+                          headers=self._headers({"x-upsert": "true", "Content-Type": "application/octet-stream"}),
+                          data=open(local_path, "rb").read(), timeout=300)
+        r.raise_for_status()
+
+    def download_file(self, remote_name: str, local_path) -> None:
+        r = requests.get(f"{config.SUPABASE_URL}/storage/v1/object/{BUCKET}/{remote_name}",
+                         headers=self._headers(), timeout=300)
+        r.raise_for_status()
+        local_path.parent.mkdir(parents=True, exist_ok=True)
+        local_path.write_bytes(r.content)
+
     def load(self) -> pd.DataFrame | None:
         if self.backend == "supabase":
             r = requests.get(f"{config.SUPABASE_URL}/storage/v1/object/{BUCKET}/{OBJECT}",

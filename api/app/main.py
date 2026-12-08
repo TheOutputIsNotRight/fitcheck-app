@@ -61,8 +61,21 @@ def _is_stale(updated_at: str) -> bool:
         return True
 
 
+MODEL_FILES = ["career_map.joblib", "job_classifier.joblib", "fit_model.joblib", "fit_tfidf.joblib"]
+
+
+def ensure_models() -> None:
+    """In production the models are not in git: fetch any missing file from storage."""
+    for name in MODEL_FILES:
+        path = config.MODELS_DIR / name
+        if not path.exists():
+            log.info("downloading model %s", name)
+            JobStore("supabase").download_file(f"models/{name}", path)
+
+
 @asynccontextmanager
 async def lifespan(app: FastAPI):
+    ensure_models()
     S.fc = FitCheck.load(config.MODELS_DIR)
     get_matcher()
     try:
