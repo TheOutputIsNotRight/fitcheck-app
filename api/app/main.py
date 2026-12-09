@@ -187,8 +187,9 @@ def career_map():
     occ = cm.occupations
     fams = occ.groupby("cluster").agg(size=("code", "size"), x=("x", "median"), y=("y", "median"))
     return {
-        "families": [{"id": int(c), "name": cm.family_names.get(c, f"Family {c}"), "size": int(r.size),
-                      "x": float(r.x), "y": float(r.y)} for c, r in fams.iterrows()],
+        # r["size"], not r.size: a row's .size attribute is its number of columns
+        "families": [{"id": int(c), "name": cm.family_names.get(c, f"Family {c}"), "size": int(r["size"]),
+                      "x": float(r["x"]), "y": float(r["y"])} for c, r in fams.iterrows()],
         "occupations": [{"code": r.code, "title": r.title, "family_id": int(r.cluster),
                          "kmeans_id": int(r.kmeans_cluster),
                          "prob": round(float(r.cluster_prob), 3), "x": round(float(r.x), 3),

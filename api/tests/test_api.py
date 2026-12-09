@@ -82,6 +82,7 @@ def test_quiz_and_map(client):
     assert len(q["items"]) == 12 and all(i["question"].endswith("?") for i in q["items"])
     m = client.get("/api/map").json()
     assert len(m["occupations"]) == 910 and len(m["families"]) == 21
+    assert sum(f["size"] for f in m["families"]) == 910
 
 
 def test_profile_places_cv_in_software(client):
