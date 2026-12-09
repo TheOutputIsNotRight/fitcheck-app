@@ -94,6 +94,7 @@ def test_matches_rank_backend_job_first(client):
     assert r["count"] == 2
     assert r["results"][0]["title"] == "Junior Backend Developer"
     assert "Kubernetes" in r["results"][0]["missing_skills"]
+    assert sum(f["count"] for f in r["facets"]["families"]) == 2
 
 
 def test_filters(client):
@@ -134,3 +135,12 @@ def test_unknown_job_is_404(client):
 
 def test_admin_refresh_needs_token(client):
     assert client.post("/api/admin/refresh-jobs").status_code == 403
+
+
+def test_job_detail_is_plain_json(client):
+    r = client.get("/api/jobs/arbeitnow:backend-dev-1")
+    assert r.status_code == 200
+    d = r.json()
+    assert d["title"] == "Junior Backend Developer" and isinstance(d["remote"], bool)
+    assert isinstance(d["skills"], list) and "text" not in d
+    assert client.get("/api/jobs/arbeitnow:nope").status_code == 404

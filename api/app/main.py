@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import logging
 import threading
+from collections import Counter
 from contextlib import asynccontextmanager
 from datetime import datetime, timedelta, timezone
 
@@ -227,8 +228,11 @@ def matches(req: MatchRequest):
     if filters["max_seniority"] == -1:        # -1 = "my level": one step above the CV's level
         filters["max_seniority"] = _cv(req.cv).seniority + 1
     jobs = _jobs().filter(**filters)
+    # Family counts for the filter list: every other filter applied, family left open.
+    families = Counter(j.meta.get("family", "") for j in _jobs().filter(**{**filters, "family": ""}))
+    facets = {"families": [{"name": n, "count": c} for n, c in families.most_common() if n]}
     if not jobs:
-        return {"count": 0, "results": [], "jobs_updated_at": _jobs().updated_at}
+        return {"count": 0, "results": [], "facets": facets, "jobs_updated_at": _jobs().updated_at}
     scored = S.fc.score(_cv(req.cv), jobs).head(req.limit)
     results = []
     for r in scored.itertuples():
@@ -237,7 +241,7 @@ def matches(req: MatchRequest):
             "label": r.label, "skill_coverage": round(float(r.skill_coverage), 3),
             "matched_skills": r.matched_skills, "missing_skills": r.missing_skills[:12],
         })
-    return {"count": len(jobs), "results": results, "jobs_updated_at": _jobs().updated_at,
+    return {"count": len(jobs), "results": results, "facets": facets, "jobs_updated_at": _jobs().updated_at,
             "threshold": S.fc.fit_model["threshold"]}
 
 
@@ -246,8 +250,18 @@ def job_detail(job_id: str):
     row = _jobs().df[_jobs().df["job_id"] == job_id]
     if row.empty:
         raise HTTPException(404, "Job not found.")
-    r = row.iloc[0]
-    return {k: (v.tolist() if isinstance(v, np.ndarray) else v) for k, v in r.drop(labels=["text"]).items()}
+    return {k: _plain(v) for k, v in row.iloc[0].drop(labels=["text"]).items()}
+
+
+def _plain(v):
+    """NumPy/pandas values -> JSON-safe Python values."""
+    if isinstance(v, np.ndarray):
+        return [_plain(x) for x in v.tolist()]
+    if isinstance(v, np.generic):
+        v = v.item()
+    if isinstance(v, float) and np.isnan(v):
+        return None
+    return v
 
 
 @app.post("/api/explain")
