@@ -105,7 +105,10 @@ app.add_middleware(GZipMiddleware, minimum_size=1000)
 
 # ------------------------------------------------------------------ helpers
 def _cv(cv: CVInput):
-    return S.fc.parse_cv(cv.text, set(cv.added_skills), set(cv.removed_skills))
+    # Skills added by hand are treated like the what-if does: listed on the CV,
+    # so they also count in the wording overlap, not only in the skill set.
+    parsed = S.fc.parse_cv(cv.text, removed_skills=set(cv.removed_skills))
+    return S.fc.with_changes(parsed, add_skills=cv.added_skills) if cv.added_skills else parsed
 
 
 def _quiz(cv: CVInput) -> dict[str, float]:

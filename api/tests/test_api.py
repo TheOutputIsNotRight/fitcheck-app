@@ -145,3 +145,11 @@ def test_job_detail_is_plain_json(client):
     assert d["title"] == "Junior Backend Developer" and isinstance(d["remote"], bool)
     assert isinstance(d["skills"], list) and "text" not in d
     assert client.get("/api/jobs/arbeitnow:nope").status_code == 404
+
+
+def test_added_skill_counts_like_what_if(client):
+    m = client.post("/api/matches", json={"cv": cv()}).json()["results"][0]
+    wi = client.post("/api/what-if", json={"cv": cv(), "job_id": m["job_id"], "add_skills": ["Kubernetes"]}).json()
+    added = client.post("/api/matches", json={"cv": cv(added_skills=["Kubernetes"])}).json()["results"]
+    after = next(r for r in added if r["job_id"] == m["job_id"])
+    assert abs(after["probability"] - wi["after"]) < 1e-3
