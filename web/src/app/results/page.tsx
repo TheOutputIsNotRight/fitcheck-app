@@ -83,7 +83,7 @@ export default function Results() {
                           <Link href={`/matches/${encodeURIComponent(m.job_id)}`} className="serif" style={{ fontSize: 22, textDecoration: "none" }}>{m.title}</Link>
                         </td>
                         <td className="muted small hide-mobile">{m.company} · {m.remote ? "Remote" : m.location}</td>
-                        <td className="mono tiny muted hide-mobile">{m.family.toUpperCase()}</td>
+                        <td className="mono tiny muted hide-mobile" style={{ paddingRight: 20 }}>{m.family.toUpperCase()}</td>
                         <td style={{ width: 170 }}>
                           <div className="row" style={{ gap: 12 }}>
                             <span className="num" style={{ fontSize: 24 }}>{pct(m.probability)}</span>
