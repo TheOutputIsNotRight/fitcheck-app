@@ -42,3 +42,6 @@ next-env.d.ts
 
 # local npm cache location (E: drive), not for other machines
 .npmrc
+
+.vercel
+.env*
