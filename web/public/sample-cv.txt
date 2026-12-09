@@ -1,0 +1,27 @@
+ALEX RIVERA
+Junior Data Engineer · Berlin, Germany
+(Fictional sample CV used by FitCheck's "Try a sample CV" button.)
+
+PROFILE
+Computer science graduate with two years of experience building data pipelines and
+backend services. Comfortable turning messy data into reliable tables and APIs.
+
+EXPERIENCE
+Junior Data Engineer, Northwind Analytics, Berlin — 2024 to present
+- Built batch ETL pipelines in Python and SQL that load sales data into PostgreSQL.
+- Wrote REST APIs with FastAPI and containerised them with Docker.
+- Automated tests and deployments with Git and GitHub Actions on Linux servers.
+- Created dashboards in Tableau for the sales team.
+
+Data Analyst Intern, Contoso Retail — 2023
+- Cleaned and analysed customer data with pandas and NumPy.
+- Built a churn model with scikit-learn (logistic regression, random forest).
+- Presented findings to managers; strong communication and teamwork.
+
+EDUCATION
+BSc Computer Science, Technical University of Berlin — 2023
+Coursework: databases, statistics, machine learning, data structures and algorithms.
+
+SKILLS
+Python, SQL, PostgreSQL, pandas, NumPy, scikit-learn, FastAPI, Docker, Git, Linux,
+Tableau, Excel, machine learning, data analysis, ETL, REST APIs, Agile

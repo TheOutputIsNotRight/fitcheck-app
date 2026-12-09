@@ -1,0 +1,611 @@
+{
+ "careerMap": {
+  "k": 21,
+  "covariance": "tied",
+  "occupations": 910,
+  "ratings": 68,
+  "pcaComponents": 16,
+  "pcaVariance": 0.857,
+  "gmmAri": 0.386,
+  "kmeansAri": 0.281,
+  "gmmSilhouette": 0.103,
+  "kmeansSilhouette": 0.145,
+  "meanMembership": 0.948,
+  "uncertainShare": 0.095,
+  "bic": [
+   {
+    "k": 2,
+    "bic": 51827,
+    "sd": 0,
+    "ari": 0.077
+   },
+   {
+    "k": 3,
+    "bic": 51498,
+    "sd": 0,
+    "ari": 0.128
+   },
+   {
+    "k": 4,
+    "bic": 51172,
+    "sd": 131,
+    "ari": 0.163
+   },
+   {
+    "k": 5,
+    "bic": 50779,
+    "sd": 119,
+    "ari": 0.219
+   },
+   {
+    "k": 6,
+    "bic": 50331,
+    "sd": 59,
+    "ari": 0.267
+   },
+   {
+    "k": 7,
+    "bic": 49864,
+    "sd": 9,
+    "ari": 0.299
+   },
+   {
+    "k": 8,
+    "bic": 49403,
+    "sd": 1,
+    "ari": 0.297
+   },
+   {
+    "k": 9,
+    "bic": 49282,
+    "sd": 9,
+    "ari": 0.298
+   },
+   {
+    "k": 10,
+    "bic": 49074,
+    "sd": 42,
+    "ari": 0.333
+   },
+   {
+    "k": 11,
+    "bic": 48993,
+    "sd": 57,
+    "ari": 0.316
+   },
+   {
+    "k": 12,
+    "bic": 48801,
+    "sd": 62,
+    "ari": 0.363
+   },
+   {
+    "k": 13,
+    "bic": 48734,
+    "sd": 37,
+    "ari": 0.354
+   },
+   {
+    "k": 14,
+    "bic": 48617,
+    "sd": 55,
+    "ari": 0.368
+   },
+   {
+    "k": 15,
+    "bic": 48556,
+    "sd": 17,
+    "ari": 0.339
+   },
+   {
+    "k": 16,
+    "bic": 48462,
+    "sd": 98,
+    "ari": 0.364
+   },
+   {
+    "k": 17,
+    "bic": 48462,
+    "sd": 4,
+    "ari": 0.379
+   },
+   {
+    "k": 18,
+    "bic": 48373,
+    "sd": 32,
+    "ari": 0.375
+   },
+   {
+    "k": 19,
+    "bic": 48332,
+    "sd": 76,
+    "ari": 0.366
+   },
+   {
+    "k": 20,
+    "bic": 48323,
+    "sd": 29,
+    "ari": 0.345
+   },
+   {
+    "k": 21,
+    "bic": 48264,
+    "sd": 50,
+    "ari": 0.386
+   },
+   {
+    "k": 22,
+    "bic": 48326,
+    "sd": 30,
+    "ari": 0.371
+   },
+   {
+    "k": 23,
+    "bic": 48309,
+    "sd": 30,
+    "ari": 0.376
+   },
+   {
+    "k": 24,
+    "bic": 48271,
+    "sd": 33,
+    "ari": 0.374
+   },
+   {
+    "k": 25,
+    "bic": 48247,
+    "sd": 47,
+    "ari": 0.376
+   },
+   {
+    "k": 26,
+    "bic": 48285,
+    "sd": 47,
+    "ari": 0.386
+   },
+   {
+    "k": 27,
+    "bic": 48288,
+    "sd": 21,
+    "ari": 0.368
+   },
+   {
+    "k": 28,
+    "bic": 48251,
+    "sd": 30,
+    "ari": 0.374
+   },
+   {
+    "k": 29,
+    "bic": 48270,
+    "sd": 65,
+    "ari": 0.352
+   },
+   {
+    "k": 30,
+    "bic": 48267,
+    "sd": 64,
+    "ari": 0.383
+   },
+   {
+    "k": 31,
+    "bic": 48324,
+    "sd": 48,
+    "ari": 0.334
+   },
+   {
+    "k": 32,
+    "bic": 48362,
+    "sd": 56,
+    "ari": 0.323
+   },
+   {
+    "k": 33,
+    "bic": 48336,
+    "sd": 70,
+    "ari": 0.361
+   },
+   {
+    "k": 34,
+    "bic": 48398,
+    "sd": 33,
+    "ari": 0.318
+   },
+   {
+    "k": 35,
+    "bic": 48381,
+    "sd": 34,
+    "ari": 0.322
+   },
+   {
+    "k": 36,
+    "bic": 48461,
+    "sd": 73,
+    "ari": 0.328
+   },
+   {
+    "k": 37,
+    "bic": 48479,
+    "sd": 21,
+    "ari": 0.334
+   },
+   {
+    "k": 38,
+    "bic": 48519,
+    "sd": 22,
+    "ari": 0.332
+   },
+   {
+    "k": 39,
+    "bic": 48510,
+    "sd": 63,
+    "ari": 0.331
+   },
+   {
+    "k": 40,
+    "bic": 48546,
+    "sd": 31,
+    "ari": 0.307
+   }
+  ],
+  "kmeans": [
+   {
+    "k": 2,
+    "ari": 0.074,
+    "silhouette": 0.251
+   },
+   {
+    "k": 3,
+    "ari": 0.109,
+    "silhouette": 0.207
+   },
+   {
+    "k": 4,
+    "ari": 0.183,
+    "silhouette": 0.195
+   },
+   {
+    "k": 5,
+    "ari": 0.221,
+    "silhouette": 0.188
+   },
+   {
+    "k": 6,
+    "ari": 0.215,
+    "silhouette": 0.169
+   },
+   {
+    "k": 7,
+    "ari": 0.249,
+    "silhouette": 0.166
+   },
+   {
+    "k": 8,
+    "ari": 0.255,
+    "silhouette": 0.159
+   },
+   {
+    "k": 9,
+    "ari": 0.285,
+    "silhouette": 0.164
+   },
+   {
+    "k": 10,
+    "ari": 0.297,
+    "silhouette": 0.163
+   },
+   {
+    "k": 11,
+    "ari": 0.291,
+    "silhouette": 0.165
+   },
+   {
+    "k": 12,
+    "ari": 0.26,
+    "silhouette": 0.145
+   },
+   {
+    "k": 13,
+    "ari": 0.279,
+    "silhouette": 0.156
+   },
+   {
+    "k": 14,
+    "ari": 0.298,
+    "silhouette": 0.162
+   },
+   {
+    "k": 15,
+    "ari": 0.289,
+    "silhouette": 0.157
+   },
+   {
+    "k": 16,
+    "ari": 0.296,
+    "silhouette": 0.154
+   },
+   {
+    "k": 17,
+    "ari": 0.281,
+    "silhouette": 0.149
+   },
+   {
+    "k": 18,
+    "ari": 0.29,
+    "silhouette": 0.146
+   },
+   {
+    "k": 19,
+    "ari": 0.291,
+    "silhouette": 0.147
+   },
+   {
+    "k": 20,
+    "ari": 0.29,
+    "silhouette": 0.148
+   },
+   {
+    "k": 21,
+    "ari": 0.281,
+    "silhouette": 0.145
+   },
+   {
+    "k": 22,
+    "ari": 0.29,
+    "silhouette": 0.142
+   },
+   {
+    "k": 23,
+    "ari": 0.275,
+    "silhouette": 0.145
+   },
+   {
+    "k": 24,
+    "ari": 0.275,
+    "silhouette": 0.147
+   },
+   {
+    "k": 25,
+    "ari": 0.278,
+    "silhouette": 0.148
+   },
+   {
+    "k": 26,
+    "ari": 0.29,
+    "silhouette": 0.145
+   },
+   {
+    "k": 27,
+    "ari": 0.285,
+    "silhouette": 0.145
+   },
+   {
+    "k": 28,
+    "ari": 0.258,
+    "silhouette": 0.141
+   },
+   {
+    "k": 29,
+    "ari": 0.27,
+    "silhouette": 0.142
+   },
+   {
+    "k": 30,
+    "ari": 0.285,
+    "silhouette": 0.145
+   },
+   {
+    "k": 31,
+    "ari": 0.248,
+    "silhouette": 0.13
+   },
+   {
+    "k": 32,
+    "ari": 0.253,
+    "silhouette": 0.14
+   },
+   {
+    "k": 33,
+    "ari": 0.281,
+    "silhouette": 0.138
+   },
+   {
+    "k": 34,
+    "ari": 0.247,
+    "silhouette": 0.132
+   },
+   {
+    "k": 35,
+    "ari": 0.252,
+    "silhouette": 0.14
+   },
+   {
+    "k": 36,
+    "ari": 0.244,
+    "silhouette": 0.137
+   },
+   {
+    "k": 37,
+    "ari": 0.237,
+    "silhouette": 0.134
+   },
+   {
+    "k": 38,
+    "ari": 0.262,
+    "silhouette": 0.141
+   },
+   {
+    "k": 39,
+    "ari": 0.229,
+    "silhouette": 0.134
+   },
+   {
+    "k": 40,
+    "ari": 0.231,
+    "silhouette": 0.142
+   }
+  ]
+ },
+ "jobClassifier": {
+  "posts": 41038,
+  "titles": 4136,
+  "C": 1,
+  "macroF1": 0.623,
+  "accuracy": 0.67,
+  "linkedinPosts": 61527,
+  "linkedinConsistency": 0.676,
+  "linkedinBaseline": 0.329,
+  "perFamilyF1": [
+   {
+    "family": "Legal",
+    "f1": 0.866
+   },
+   {
+    "family": "Healthcare Practitioners",
+    "f1": 0.828
+   },
+   {
+    "family": "Food Preparation & Serving",
+    "f1": 0.774
+   },
+   {
+    "family": "Architecture & Engineering",
+    "f1": 0.772
+   },
+   {
+    "family": "Software & Web Development",
+    "f1": 0.748
+   },
+   {
+    "family": "Cybersecurity",
+    "f1": 0.741
+   },
+   {
+    "family": "Community & Social Service",
+    "f1": 0.716
+   },
+   {
+    "family": "Education & Library",
+    "f1": 0.716
+   },
+   {
+    "family": "Installation, Maintenance & Repair",
+    "f1": 0.716
+   },
+   {
+    "family": "Protective Service",
+    "f1": 0.686
+   },
+   {
+    "family": "Sales",
+    "f1": 0.657
+   },
+   {
+    "family": "Production",
+    "f1": 0.648
+   },
+   {
+    "family": "Healthcare Support",
+    "f1": 0.633
+   },
+   {
+    "family": "Office & Administrative Support",
+    "f1": 0.633
+   },
+   {
+    "family": "Transportation & Material Moving",
+    "f1": 0.627
+   },
+   {
+    "family": "Building & Grounds Maintenance",
+    "f1": 0.621
+   },
+   {
+    "family": "Management",
+    "f1": 0.604
+   },
+   {
+    "family": "Data, Databases & Analytics",
+    "f1": 0.577
+   },
+   {
+    "family": "Business & Financial Operations",
+    "f1": 0.575
+   },
+   {
+    "family": "Life, Physical & Social Science",
+    "f1": 0.57
+   },
+   {
+    "family": "IT Infrastructure & Support",
+    "f1": 0.566
+   },
+   {
+    "family": "Arts, Design, Media & Sports",
+    "f1": 0.53
+   },
+   {
+    "family": "Personal Care & Service",
+    "f1": 0.38
+   },
+   {
+    "family": "Construction & Extraction",
+    "f1": 0.358
+   },
+   {
+    "family": "Farming, Fishing & Forestry",
+    "f1": 0.027
+   }
+  ]
+ },
+ "fitModel": {
+  "C": 10,
+  "threshold": 0.204,
+  "coefficients": {
+   "text_similarity": 0.2087,
+   "experience_shortfall": -0.1254,
+   "experience_surplus": -0.2956,
+   "education_surplus": -0.1107,
+   "seniority_gap": -0.0333,
+   "same_job_family": 0.1855,
+   "career_family_overlap": 0.2014
+  },
+  "evaluation": [
+   {
+    "scheme": "cv-grouped",
+    "n": 8000,
+    "rocAuc": 0.649,
+    "prAuc": 0.351,
+    "positiveRate": 0.25,
+    "baselineRocAuc": 0.574
+   },
+   {
+    "scheme": "job-grouped",
+    "n": 8000,
+    "rocAuc": 0.628,
+    "prAuc": 0.332,
+    "positiveRate": 0.25,
+    "baselineRocAuc": 0.574
+   },
+   {
+    "scheme": "cv+job disjoint",
+    "n": 1646,
+    "rocAuc": 0.629,
+    "prAuc": 0.336,
+    "positiveRate": 0.244,
+    "baselineRocAuc": 0.587
+   }
+  ],
+  "shortcut": {
+   "jobIdVariance": 0.392,
+   "jobTextCvGrouped": 0.872,
+   "jobTextJobGrouped": 0.586
+  },
+  "scratchMaxCoefDiff": 0.00007046119368758763,
+  "threeClass": {
+   "macro_f1": 0.3609021550457325,
+   "accuracy": 0.51475,
+   "majority_baseline_accuracy": 0.5
+  }
+ }
+}
