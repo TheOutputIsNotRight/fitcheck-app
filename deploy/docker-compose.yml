@@ -1,0 +1,32 @@
+# FitCheck API on a single VM: the API container behind Caddy, which gets
+# and renews the HTTPS certificate automatically.
+#   DOMAIN   e.g. 203.0.113.7.sslip.io (any name that points at the VM)
+#   secrets  in ~/fitcheck.env on the server, never in this repo
+services:
+  api:
+    build: ../api
+    env_file: ${ENV_FILE:-/home/ubuntu/fitcheck.env}
+    restart: unless-stopped
+    volumes:
+      - models:/home/user/app/models   # downloaded once from Supabase, kept across rebuilds
+    expose:
+      - "7860"
+
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    depends_on: [api]
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      DOMAIN: ${DOMAIN}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+
+volumes:
+  models:
+  caddy_data:
+  caddy_config:
