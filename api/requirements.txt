@@ -1,5 +1,5 @@
 # Generated from uv.lock (uv export) for Render; the shared package is pinned to a fitcheck-ml commit.
-fitcheck @ git+https://github.com/TheOutputIsNotRight/fitcheck-ml@0b149648d4cf45961649405e29c15109fe8baa1a
+fitcheck @ git+https://github.com/TheOutputIsNotRight/fitcheck-ml@1e83f0c93f4cbb44f0b2c9608240c50d9e88f555
 annotated-doc==0.0.7
 annotated-types==0.8.0
 anyio==4.16.0
